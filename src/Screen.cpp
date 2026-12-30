@@ -54,23 +54,33 @@ void topBar(const View& v, const Theme& t) {
   }
 }
 
-// 今日の合計、回数、最長を1行に出す。長さのわからない待ちの回数は、CSVで確認する。
+// 今日の待ちを、見出し付きの表の1行として出す。長さのわからない待ちの回数は、CSVで確認する。
+void summaryRow(const char* label, const char* total, const char* count, const char* longest, int y,
+                uint32_t color) {
+  const lgfx::IFont* font = &fonts::lgfxJapanGothic_16;
+  text(label, 10, y, font, color, middle_left);
+  text(total, 174, y, font, color, middle_right);
+  text(count, 226, y, font, color, middle_right);
+  text(longest, 312, y, font, color, middle_right);
+}
+
 void summaryLine(const char* label, const waitlog::DaySummary& s, int y, uint32_t color) {
-  char total[24], longest[24], buf[96];
+  char total[24], count[16], longest[24];
   duration(total, sizeof(total), s.totalMs);
+  snprintf(count, sizeof(count), "%lu回", (unsigned long)s.count);
   duration(longest, sizeof(longest), s.longestMs);
-  snprintf(buf, sizeof(buf), "%s %s/%lu回 最長 %s", label, total, (unsigned long)s.count, longest);
-  text(buf, 160, y, &fonts::lgfxJapanGothic_16, color);
+  summaryRow(label, total, count, longest, y, color);
 }
 
 void todayBar(const View& v, const Theme& t) {
-  canvas.drawFastHLine(12, 184, 296, t.sub);
+  canvas.drawFastHLine(8, 180, 304, t.sub);
   if (v.storageError) {
     text("記録を保存できません", 160, 212, &fonts::lgfxJapanGothic_24, t.fg);
     return;
   }
-  summaryLine("確認", v.today, 201, t.fg);
-  summaryLine("指示", v.todayIdle, 225, t.fg);
+  summaryRow("今日", "合計", "回数", "最長", 191, t.sub);
+  summaryLine("確認待ち", v.today, 210, t.fg);
+  summaryLine("指示待ち", v.todayIdle, 229, t.fg);
 }
 
 void drawPasskey(const View& v) {

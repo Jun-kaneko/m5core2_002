@@ -29,23 +29,36 @@ def collect(end, limit):
 
 # 開いた拍子に再起動することがあるので、起動ログを待つ
 print("\n".join(l for l in collect("[never]", 6) if l.startswith("[")))
-for k in keys:
+def grab(k):
+    """画面を1枚受け取る。途中にほかのログが混ざって壊れていたら None。"""
     s.write(k.encode())
+    px, w, h = b"", 0, 0
+    try:
+        for l in collect("IMG:end", 15):
+            if l.startswith("IMG:begin"):
+                w, h = map(int, l.split()[1:])
+            elif l.startswith("IMG:") and not l.startswith("IMG:end"):
+                d = bytes.fromhex(l[4:])
+                px += b"".join(bytes([d[i + 1]]) * d[i] for i in range(0, len(d), 2))
+    except (ValueError, IndexError):
+        return None
+    return (w, h, px) if w and len(px) == w * h else None
+
+
+for k in keys:
     if k == "x":
+        s.write(b"x")
         print("\n".join(collect("CSV:end", 5)))
         continue
-    px, w, h = b"", 0, 0
-    for l in collect("IMG:end", 15):
-        if l.startswith("IMG:begin"):
-            w, h = map(int, l.split()[1:])
-        elif l.startswith("IMG:") and not l.startswith("IMG:end"):
-            d = bytes.fromhex(l[4:])
-            px += b"".join(bytes([d[i + 1]]) * d[i] for i in range(0, len(d), 2))
-        else:
-            print(l) if l.startswith("[") else None
-    print(k, w, h, len(px) == w * h and w > 0)
-    if w and len(px) == w * h:
-        images.append((w, h, px))
+    for _ in range(3):
+        s.reset_input_buffer()
+        img = grab(k)
+        if img:
+            break
+    print(k, "ok" if img else "failed")
+    if not img:
+        sys.exit("画面を受け取れませんでした: " + k)
+    images.append(img)
 
 cols = 3
 W, H = 320, 240
