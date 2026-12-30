@@ -7,6 +7,7 @@ m5core2_001(https://github.com/Jun-kaneko/m5core2_001 )のコードを土台に�
 
 - 作業を始める前に `docs/PLAN.md`(計画)と `notes.md` を読む。計画が変わったら `docs/PLAN.md` を直す。
 - Core2のコードを書くときは、スキル `m5stack-core2`(`.claude/skills/m5stack-core2/SKILL.md`)に従う。
+- 作業の区切りごとにコミットし、`m5core2_002` の `main` へpushする(2026-12-30にユーザーが許可)。force pushはしない。push前に、秘密情報が入っていないか確認する。
 - `backup/` には、BLEのペアリング情報を含むバックアップがある。コミットも共有もしない。
 
 ## 記録のルール
