@@ -250,7 +250,9 @@ Core2でClaude Codeとつながる作品は、ほかにもあります。
 
 - [anthropics/claude-desktop-buddy](https://github.com/anthropics/claude-desktop-buddy): 公式の作例。M5StickC Plus向け
 - [Claude Hardware Buddy on the M5Stack Core2](https://joe.blog.freemansoft.com/2026/11/claude-hardware-buddy-on-m5stack-core2.html): Core2とMicroPythonで、状態の表示と許可
-- [ericfriedman/permitter](https://github.com/ericfriedman/permitter): Core2とWi-Fiで、許可と拒否
+- [ericfriedman/permitter](https://github.com/ericfriedman/permitter): Core2とWi-Fiで、状態の表示と許可・拒否
+- [verylowfreq/m5stack_claudecode_approval_console](https://github.com/verylowfreq/m5stack_claudecode_approval_console): Core2 for AWSで承認・拒否。説明は日本語と英語
+- [vilaksh01/Owly-Bot](https://github.com/vilaksh01/Owly-Bot): Core2で動く多機能な卓上ペット。AIが返事を待っていることも知らせる
 
 今回の端末は、許可の操作は付けずに、待たせた時間の計測に絞っています。
 
