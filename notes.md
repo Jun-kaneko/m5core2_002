@@ -4,7 +4,7 @@
 
 ## 002(Mac)でわかったこと
 
-- 2026-12-30: ポートは `/dev/cu.usbserial-56AF0008281`。PlatformIOとesptoolはHomebrew版を使う。
+- 2026-12-30: ポートは `/dev/cu.usbserial-` で始まる名前になる。末尾は機器固有の番号なので、`platformio_local.ini`(Git対象外)にだけ書く。PlatformIOとesptoolはHomebrew版を使う。
 - 2026-12-30: フラッシュの読み取りは460800bpsで失敗し、115200bpsでは成功した。`upload_speed` は230400にした。
 - 2026-12-30: 待ちの記録は、001と同じ12バイトの形式のまま、種類(確認待ち / 指示待ち)を空いていたビットに入れた。001で保存した記録は確認待ちとして読める。
 - 2026-12-30: 自動テストは `pio test -e native`、ビルドは `pio run`。
@@ -36,7 +36,7 @@
 - 2026-12-30: PlatformIO 本体は `.venv`、ビルド用の部品は `.platformio`(どちらもこのフォルダ内、Git対象外)。初回ビルドは約3分半、書き込みは約30秒。
 - 2026-12-30: 書き込みは `.venv\Scripts\pio.exe run -t upload --upload-port COM5`。
 - 2026-12-30: esptool v5.7.0 は一時フォルダーのvenvにだけ入れた。消えることがあるので、なければ入れ直す。
-- 2026-12-30: このフォルダをGit管理にした。リモートは https://github.com/Jun-kaneko/m5core2_001 、ブランチは main。コミットのメールアドレスは、このリポジトリだけGitHubのnoreplyにしている。GitHub CLI(gh)は入っていない。
+- 2026-12-30: このフォルダをGit管理にした。リモートは001の非公開リポジトリ、ブランチは main。コミットのメールアドレスは、このリポジトリだけGitHubのnoreplyにしている。GitHub CLI(gh)は入っていない。
 
 ## ハマった点と解決法
 

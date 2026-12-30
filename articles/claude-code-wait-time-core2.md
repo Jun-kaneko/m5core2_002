@@ -93,7 +93,18 @@ Core2は、版によって電源ICが違います。同じI2Cアドレス(0x34)�
 
 手元の実機は0x4Aだったので、v1.1と確定できました。[M5Unified](https://github.com/m5stack/M5Unified)を使えば、この違いはライブラリが吸収してくれます。
 
-### 3. PlatformIOの設定
+### 3. コードを取得して書き込む
+
+ソースコードはGitHubで公開しています。
+
+https://github.com/Jun-kaneko/m5core2_002
+
+```bash
+git clone https://github.com/Jun-kaneko/m5core2_002.git
+cd m5core2_002
+```
+
+PlatformIOの主な設定は次のとおりです。
 
 ```ini:platformio.ini
 [env:m5stack-core2]
@@ -120,7 +131,11 @@ pio run -t upload
 
 手元では、最初のビルドが約2分、書き込みも約2分でした。
 
-<!-- TODO(Jun): ソースコードの公開先。リポジトリを公開するか、主要部分だけ載せるかを決める -->
+ポートは自動で選ばれます。別の機器が選ばれるときは、`--upload-port`で指定してください。
+
+:::message alert
+書き込むと、Core2に今入っているソフトは上書きされます。残したい場合は、先に`esptool`の`read-flash`で保存してください。
+:::
 
 ## Claudeアプリとつなぐ
 
@@ -130,8 +145,6 @@ pio run -t upload
 
 ![Hardware Buddyの画面。Claude-Core2が接続済み・暗号化済みと表示されている](/images/claude-code-wait-time-core2/hardware-buddy.png =500x)
 *「接続済み・暗号化済み」と出れば成功。電池の残量もCore2から届いている*
-
-<!-- TODO(Jun): Macでのメニュー名が上のとおりか確認。Windows版で確認した表記 -->
 
 一度つなげば、Core2を再起動しても自動でつながり直します。
 
@@ -284,4 +297,8 @@ Core2でClaude Codeとつながる作品は、ほかにもあります。
 
 次は、記録だけする期間と通知も使う期間を数日ずつとり、待たせ時間が本当に減るかを比べます。電池の持ちと、Macのスリープからの復帰も確かめる予定です。
 
-<!-- TODO(Jun): 使ってみた感想を2〜3文 -->
+## 使ってみた感想
+
+スマホ版のリモート機能でもPC側のClaude Codeを操作できますが、いちいちスマホを見なくても指示待ちだとわかるのは便利です。気がかりなのは、電池がどれだけもつかわからないことです。
+
+この端末を使い続けるかというと、正直なところ微妙です。それでも、ここまでAIでできるのかという驚きがあり、勉強になりました。

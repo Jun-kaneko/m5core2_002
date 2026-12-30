@@ -29,6 +29,7 @@ __pycache__/
 .claude/settings.local.json
 .claude/worktrees/
 CLAUDE.local.md
+platformio_local.ini
 
 # OS
 Thumbs.db
