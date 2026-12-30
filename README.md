@@ -54,3 +54,7 @@ pio test -e native
 - 電池の持ちは未計測です。
 
 設計の経緯は [docs/PLAN.md](docs/PLAN.md)、わかったことは [notes.md](notes.md) にあります。
+
+## ライセンス
+
+[MIT License](LICENSE)
