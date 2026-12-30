@@ -131,7 +131,11 @@ pio run -t upload
 
 手元では、最初のビルドが約2分、書き込みも約2分でした。
 
-ポートは通常、自動で選ばれます。別の機器が選ばれるときは、`--upload-port`で指定してください。
+書き込み先のポート(PCから見た機器の接続口)は、通常は自動で選ばれます。Arduinoなど、ほかの機器も同時につないでいると、そちらが選ばれることがあります。その場合は、Core2のポートを指定します。
+
+```bash
+pio run -t upload --upload-port /dev/cu.usbserial-XXXX
+```
 
 :::message alert
 書き込むと、Core2に今入っているソフトは上書きされます。残したい場合は、先に`esptool`の`read-flash`で保存してください。
